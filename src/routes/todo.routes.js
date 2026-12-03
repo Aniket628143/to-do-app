@@ -7,6 +7,6 @@ const router = express.Router();
 
 router.post('/todos', authMiddleware.authUser, todoController.createTodo);
 
-
+router.get('/todos', authMiddleware.authUser, todoController.getTodos);
 
 module.exports = router;
