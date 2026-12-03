@@ -40,5 +40,18 @@ async function deleteTodo(req, res) {
     })
 }
 
+async function updateTodo(req, res) {
+    const { id } = req.params;
 
-module.exports = { createTodo, getTodos, deleteTodo };    
+    const todo = await todoModel.findOneAndUpdate({
+        _id: id,
+        userId: req.user.id,
+    }, req.body, { returnDocument: 'after', runValidators: true });
+
+    res.status(200).json({
+        message: "Todo updated successfully",
+        todo
+    })
+}
+
+module.exports = { createTodo, getTodos, deleteTodo, updateTodo };    

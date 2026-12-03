@@ -11,5 +11,6 @@ router.get('/todos', authMiddleware.authUser, todoController.getTodos);
 
 router.delete('/todos/:id', authMiddleware.authUser, todoController.deleteTodo);
 
+router.patch('/todos/:id', authMiddleware.authUser, todoController.updateTodo);
 
 module.exports = router;
