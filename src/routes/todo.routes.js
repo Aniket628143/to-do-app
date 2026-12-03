@@ -9,4 +9,7 @@ router.post('/todos', authMiddleware.authUser, todoController.createTodo);
 
 router.get('/todos', authMiddleware.authUser, todoController.getTodos);
 
+router.delete('/todos/:id', authMiddleware.authUser, todoController.deleteTodo);
+
+
 module.exports = router;
