@@ -19,4 +19,14 @@ async function createTodo(req, res) {
 }
 
 
-module.exports = { createTodo };    
+async function getTodos(req, res) {
+    const todos = await todoModel.find({ userId: req.user.id });
+
+    res.status(200).json({    
+        message: "Todos fetched successfully",
+        todos
+    })
+}
+
+
+module.exports = { createTodo, getTodos };    
