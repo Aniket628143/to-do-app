@@ -29,4 +29,16 @@ async function getTodos(req, res) {
 }
 
 
-module.exports = { createTodo, getTodos };    
+async function deleteTodo(req, res) {
+    const { id } = req.params;
+
+    const todo = await todoModel.findOneAndDelete({ _id: id, userId: req.user.id });
+
+    res.status(200).json({    
+        message: "Todo deleted successfully",
+        todo
+    })
+}
+
+
+module.exports = { createTodo, getTodos, deleteTodo };    
